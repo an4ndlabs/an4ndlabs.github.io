@@ -41,9 +41,17 @@
     line-height: 1.05;
     letter-spacing: -0.02em;
     margin: 0 0 8px;
-    color: var(--title);
+    color: var(--text);
   }
-  .sub { color: var(--muted); font-size: 18px; margin: 0 0 40px; }
+  .sub { color: var(--muted); font-size: 18px; margin: 0 0 26px; }
+  .intro { margin: 0 0 30px; }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 20px; }
+  .gallery figure { margin: 0; }
+  .gallery img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: center top; display: block; background: var(--rule); }
+  .gallery figcaption { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .gallery + .rule { margin-top: 34px; }
+  section + .rule { margin-top: 0; }
+  .intro p { font-size: 18px; line-height: 1.7; margin: 0 0 14px; }
   h2 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.01em; }
   .note {
     font-family: "Noto Serif", Georgia, "Times New Roman", serif;
@@ -51,7 +59,7 @@
     font-size: 17px;
     margin: 0 0 20px;
   }
-  section { margin-bottom: 48px; }
+  section { margin-bottom: 30px; }
   ol { list-style: none; padding: 0; margin: 0; }
   li { display: flex; gap: 18px; padding: 5px 0; font-size: 18px; }
   li .n {
@@ -97,29 +105,37 @@
   <h1>Anand Kumar</h1>
   <p class="sub">an4ndlabs</p>
 
-  <section>
-    <h2>tools</h2>
-    <p class="note">places i log in to most. each link goes to the login page.</p>
-    <ol>
-      <li><span class="n">01</span><a class="out" href="https://archive.org/account/login" target="_blank" rel="noopener">archive.org</a></li>
-      <!-- Anna’s Archive: add your own link here (its domains change often). Replace the # below. -->
-      <li><span class="n">02</span><a class="out" href="#" target="_blank" rel="noopener">anna’s archive</a></li>
-      <li><span class="n">03</span><a class="out" href="https://app.tuta.com/login" target="_blank" rel="noopener">tutamail</a></li>
-      <li><span class="n">04</span><a class="out" href="https://account.proton.me/login" target="_blank" rel="noopener">protonmail</a></li>
-      <li><span class="n">05</span><a class="out" href="https://x.com/i/flow/login" target="_blank" rel="noopener">x.com</a></li>
-      <li><span class="n">06</span><a class="out" href="https://www.instagram.com/accounts/login/" target="_blank" rel="noopener">instagram</a></li>
-      <li><span class="n">07</span><a class="out" href="https://archive.is" target="_blank" rel="noopener">archive.is</a></li>
-    </ol>
-  </section>
+  <div class="intro">
+    <p>i grew up reading tell me why?, science today, champak and balhans, magazines where asking questions and thinking critically were part of the fun. that curiosity never left.</p>
+    <p>i’m pursuing mbbs, and i’m interested in medicine, research, computers, ai, institutions and technology. i believe in open systems, free enquiry and individual liberty.</p>
+    <p>i’m also interested in democracy, and in how institutions and ordinary citizens keep it working.</p>
+    <p>thoughts, corrections or arguments about any of it: <a href="#" class="mail">anand.labs.in[at]gmail.com</a>. constructive criticism is always welcome.</p>
+  </div>
+
+  <div class="gallery">
+    <figure>
+      <img src="gallery-1.jpg" alt="Doctors in white coats standing around a hospital bed" loading="lazy">
+      <figcaption>house md</figcaption>
+    </figure>
+    <figure>
+      <img src="gallery-2.jpg" alt="Two men in suits standing on a rooftop with apartment blocks behind them" loading="lazy">
+      <figcaption>chernobyl</figcaption>
+    </figure>
+  </div>
+  <hr class="rule">
 
   <section>
-    <h2>readings</h2>
-    <p class="note">where i go to keep up. these open the home pages.</p>
+    <h2>notes</h2>
+    <p class="note">quick thoughts, written down as they come.</p>
+    <!-- To add a note, copy one line below and change the link and title:
     <ol>
-      <li><span class="n">01</span><a class="out" href="https://thewire.in" target="_blank" rel="noopener">the wire</a></li>
-      <li><span class="n">02</span><a class="out" href="https://reporters-collective.in" target="_blank" rel="noopener">the reporters’ collective</a></li>
+      <li><span class="n">01</span><a class="out" href="LINK-TO-YOUR-NOTE" target="_blank" rel="noopener">title of your note</a></li>
     </ol>
+    -->
+    <p class="note">nothing here yet.</p>
   </section>
+
+  <hr class="rule">
 
   <section>
     <h2>from the blog</h2>
@@ -131,15 +147,12 @@
     <a class="more" href="blog/">all blogs &rarr;</a>
   </section>
 
-  <section>
-    <h2>research papers</h2>
-    <p class="note">nothing published yet.</p>
-  </section>
+  <hr class="rule">
 
   <section>
     <h2>contact</h2>
     <p class="note">for work or research related things:</p>
-    <p class="mono"><a href="#" id="mail">anand.labs.in [at] gmail.com</a></p>
+    <p class="mono"><a href="#" class="mail">anand.labs.in [at] gmail.com</a></p>
   </section>
 
   <hr class="rule">
@@ -151,10 +164,13 @@
 
 </main>
 <script>
-  document.getElementById("mail").addEventListener("click", function (e) {
-    e.preventDefault();
-    window.location.href = "mailto:" + "anand.labs.in" + "@" + "gmail.com";
+  document.querySelectorAll(".mail").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.location.href = "mailto:" + "anand.labs.in" + "@" + "gmail.com";
+    });
   });
 </script>
 </body>
-</html>
+      </html>
+      
